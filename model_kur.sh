@@ -15,7 +15,7 @@ AYARLAR=("" "num_batch 128" "num_batch 128;num_gpu 28" "num_batch 64;num_gpu 16"
 
 bekle(){ for _ in $(seq 60); do curl -fs http://127.0.0.1:11434/api/version >/dev/null && return 0; sleep "${BEKLE:-1}"; done; return 1; }
 yer_ac(){ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
-bellek(){ free -m | awk '/^Mem/{printf "Boş bellek: %.1f / %.1f GB\n", $7/1024, $2/1024}'; }
+bellek(){ LC_ALL=C free -m | awk '/^Mem/{printf "Boş bellek: %.1f / %.1f GB\n", $7/1024, $2/1024}'; }
 dene(){
   python3 -c '
 import sys, threading, time
