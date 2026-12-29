@@ -9,7 +9,7 @@ YETKI="/run/user/$(id -u)/gdm/Xauthority"
 AUTH=(); [ -f "$YETKI" ] && { AUTH=(-auth "$YETKI"); export XAUTHORITY="$YETKI"; }
 EKRAN=
 for S in $(find "${X_KLASOR:-/tmp/.X11-unix}" -maxdepth 1 -type s -name 'X[0-9]*' 2>/dev/null | sort -rV); do
-  if DISPLAY=":${S##*/X}" timeout 5 xset q >/dev/null 2>&1; then EKRAN=":${S##*/X}"; break; fi
+  if DISPLAY=":${S##*/X}" timeout 10 python3 -c 'import tkinter; tkinter.Tk().destroy()' >/dev/null 2>&1; then EKRAN=":${S##*/X}"; break; fi
 done
 if [ -z "$EKRAN" ]; then
   echo "DUR: BilgeBox'ta masaüstü açık değil. BilgeBox'ın kendi ekranında şifrenizi girin, sonra yeniden deneyin."
