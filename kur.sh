@@ -28,6 +28,6 @@ if [ "$M" != "$HOME" ]; then
   gio set "$M/bilgebox.desktop" metadata::trusted true 2>/dev/null
 fi
 echo
-if command -v ollama >/dev/null && ollama list 2>/dev/null | grep -q '^bilge:'; then echo "Bilge modeli: kurulu"
-else echo "Bilge modeli: HENÜZ YOK (BILGEBOX_Kurulum.sh ile kurulur)"; fi
+if command -v ollama >/dev/null && ollama list 2>/dev/null | grep -q '^bilge'; then echo "Bilge modeli: kurulu"
+else echo "Bilge modeli: HENÜZ YOK (küçük model: python3 kucuk_kur.py, büyük model: bash model_kur.sh)"; fi
 echo "PROGRAM KURULDU. Masaüstündeki BilgeBox simgesine çift tıklayın."

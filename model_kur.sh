@@ -18,7 +18,7 @@ bekle(){ for _ in $(seq 60); do curl -fs http://127.0.0.1:11434/api/version >/de
 yer_ac(){ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; }
 bellek(){ LC_ALL=C free -m | awk '/^Mem/{printf "Boş bellek: %.1f / %.1f GB\n", $7/1024, $2/1024}'; }
 dene(){
-  timeout 420 python3 -c '
+  BILGEBOX_MODEL=bilge timeout 420 python3 -c '
 import sys, threading, time
 import cekirdek as c
 t = time.time()
@@ -102,6 +102,7 @@ for A in "${ADAYLAR[@]}"; do
       echo "  İkinci soru (model açıkken):"; dene
       echo "  Dosya: $KAYNAK / $AD ($IZ), ayar: $S"
       rm -f "$D"/*.gguf "$D"/*.bozuk "$D/Modelfile"
+      echo bilge > model.txt
       echo; echo "BİLGE HAZIR"; exit 0
     fi
     bekle || { sudo systemctl restart ollama; bekle; }

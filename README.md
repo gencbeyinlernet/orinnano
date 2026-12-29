@@ -1,6 +1,6 @@
 # BİLGEBOX masaüstü programı
 
-Jetson Orin Nano üzerinde, internetsiz çalışan Türkçe yapay zekâ programı. Dil modeli: Bilge-9B (Ollama ile).
+Jetson Orin Nano üzerinde, internetsiz çalışan Türkçe yapay zekâ programı. Dil modeli: Bilge (Ollama ile).
 
 ## Kurulum ve güncelleme
 
@@ -8,6 +8,13 @@ Jetson Orin Nano üzerinde, internetsiz çalışan Türkçe yapay zekâ program�
 git clone -b claude/sweet-tesla-0ggmnj https://github.com/gencbeyinlernet/orinnano ~/orinnano
 bash ~/orinnano/kur.sh
 ```
+
+Model (ikisinden biri):
+
+- Küçük, belleğe rahat sığar: `python3 ~/orinnano/kucuk_kur.py` (Bilge-1B)
+- Büyük, 8 GB'a sığması zor: `bash ~/orinnano/model_kur.sh` (Bilge-9B)
+
+Program, en son başarıyla kurulan modeli kullanır (`model.txt`).
 
 Güncelleme: `git -C ~/orinnano pull && bash ~/orinnano/kur.sh`
 

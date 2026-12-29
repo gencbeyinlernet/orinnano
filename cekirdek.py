@@ -18,7 +18,20 @@ from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 OLLAMA = os.environ.get("BILGEBOX_OLLAMA", "http://127.0.0.1:11434")
-MODEL = os.environ.get("BILGEBOX_MODEL", "bilge")
+MODEL_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model.txt")
+
+
+def _model_adi():
+    """Kullanılacak model: ortam değişkeni, yoksa kurulumun yazdığı model.txt, yoksa bilge."""
+    try:
+        with open(MODEL_DOSYASI) as f:
+            dosyadan = f.read().strip()
+    except OSError:
+        dosyadan = ""
+    return os.environ.get("BILGEBOX_MODEL") or dosyadan or "bilge"
+
+
+MODEL = _model_adi()
 BAGLAM = 2048          # test programıyla aynı; büyütmek 8 GB bellekte modeli yavaşlatır
 PARCA = 1300           # belge parçasının en çok karakter sayısı
 SIGAN = 2700           # tek istekte modele verilen en çok belge karakteri

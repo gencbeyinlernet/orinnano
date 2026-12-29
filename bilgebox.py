@@ -67,7 +67,7 @@ class Uygulama:
 
         alt = tk.Frame(kok, bg=ACIK)
         alt.pack(side="bottom", fill="x")
-        tk.Label(alt, text="Built with Bilge — bilge.gov.tr/license", bg=ACIK, fg=SOLUK, font=self.f(8)).pack(side="right", padx=self.b(8))
+        tk.Label(alt, text="Model: %s  ·  Built with Bilge — bilge.gov.tr/license" % c.MODEL, bg=ACIK, fg=SOLUK, font=self.f(8)).pack(side="right", padx=self.b(8))
         self.bilgi = tk.Label(alt, bg=ACIK, fg=YAZI, font=self.f(11), anchor="w", justify="left")
         self.bilgi.pack(side="left", fill="x", expand=True, padx=self.b(10), pady=self.b(5))
 
