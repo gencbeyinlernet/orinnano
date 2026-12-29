@@ -73,6 +73,7 @@ class Uygulama:
 
         self.govde = tk.Frame(kok, bg=ZEMIN)
         self.govde.pack(fill="both", expand=True)
+        kok.protocol("WM_DELETE_WINDOW", self.kapat)
         self.ana_sayfa()
         self.kok.after(80, self.bak)
         self.durum_sor()
@@ -111,6 +112,11 @@ class Uygulama:
                 self.belge_adi = ""
         elif self.sayfa == "yazi":
             self.yazi_istegi = self.giris.get("1.0", "end").strip()
+
+    def kapat(self):
+        self.iptal.set()
+        self.kok.destroy()
+        c.bosalt()
 
     # ---------------------------------------------------------- ana sayfa
     def ana_sayfa(self):

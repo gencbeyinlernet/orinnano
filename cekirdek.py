@@ -361,6 +361,16 @@ def model_durumu():
     return ""
 
 
+def bosalt():
+    """Modeli bellekten çıkarır; masaüstüne yaklaşık 6 GB yer açılır."""
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            OLLAMA + "/api/generate", json.dumps({"model": MODEL, "keep_alive": 0}).encode(),
+            {"Content-Type": "application/json"}), timeout=5).close()
+    except (OSError, ValueError):
+        pass
+
+
 def uret(istem, en_cok, dur, iptal):
     """Modelin yanıtını parça parça verir. `iptal` (threading.Event) kurulursa durur."""
     govde = {"model": MODEL, "prompt": istem, "stream": True, "raw": True, "keep_alive": "30m",

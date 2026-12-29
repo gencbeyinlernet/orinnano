@@ -115,6 +115,10 @@ class Testler(unittest.TestCase):
         for ad in ("f.png", "f.pdf"):
             self.assertIn("4 Eylül günü kütüphanede", c.belge_oku(self.yol(ad))[0], ad)
 
+    def test_bosalt(self):
+        c.bosalt()
+        self.assertEqual(Sahte.istekler, [{"model": c.MODEL, "keep_alive": 0}])
+
     def test_model_durumu_ve_iptal(self):
         self.assertEqual(c.model_durumu(), "")
         self.assertEqual("".join(c.genel_yanitla("?", threading.Event())), " 7 Mart")
