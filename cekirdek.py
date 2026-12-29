@@ -33,6 +33,13 @@ class Hata(Exception):
     """Kullanıcıya olduğu gibi gösterilecek, anlaşılır hata."""
 
 
+def _model_hatasi(ayrinti):
+    ayrinti = str(ayrinti)
+    if "memory" in ayrinti.lower():
+        return Hata("Bellek yetmedi. Açık programları (Firefox gibi) kapatıp yeniden deneyin.")
+    return Hata("Model yanıt veremedi. " + ayrinti[:150])
+
+
 # ------------------------------------------------------------------ 1. Gizleme
 # Kurallar BILGEBOX_Ekran.py ile aynıdır. Sıra önemlidir: IBAN ve telefon, kimlik numarasından önce.
 KURALLAR = [
@@ -355,7 +362,7 @@ def uret(istem, en_cok, dur, iptal):
                     return
                 p = json.loads(satir)
                 if p.get("error"):
-                    raise Hata("Model hata verdi: " + str(p["error"])[:150])
+                    raise _model_hatasi(p["error"])
                 if p.get("response"):
                     yield p["response"]
                 if p.get("done"):
@@ -365,7 +372,7 @@ def uret(istem, en_cok, dur, iptal):
             ayrinti = json.loads(e.read()).get("error", "")
         except ValueError:
             ayrinti = ""
-        raise Hata("Model yanıt veremedi. " + str(ayrinti)[:150])
+        raise _model_hatasi(ayrinti)
     except (OSError, ValueError):
         raise Hata("Yapay zekâ servisine ulaşılamadı. Cihazı yeniden başlatıp deneyin.")
 
